@@ -178,7 +178,7 @@ protected void updateStage(Stage stage) {
 
 A imagem abaixo representa a máquina de estados derivada da análise do código acima, mostrando as possíveis transições entre os estágios durante a configuração do padrão:
 
-<img width="3800" height="500" alt="state_diagram_lock_pattern" src="https://github.com/user-attachments/assets/697a14ac-1b36-4824-b7f8-00b3a18d6120" />
+<img width="1200" height="500" alt="state_diagram_lock_pattern" src="https://github.com/user-attachments/assets/697a14ac-1b36-4824-b7f8-00b3a18d6120" />
 
 ---
 
