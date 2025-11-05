@@ -1,6 +1,9 @@
-## Enum de tipos para tela de padrão de bloqueio
+## 1. Enum de Tipos da Tela de Padrão de Bloqueio
 
-Caminho para os tipos de telas de padrão de bloqueio, o enuma se chama Stage e por sua vez possui 7 tipos como mensionado na tarefa.
+O enum `Stage` representa os diferentes estágios da tela de configuração do padrão de bloqueio.
+Cada tipo define o estado atual do fluxo de criação do padrão, controlando textos, botões e comportamentos da interface.
+
+**Caminho no código-fonte:**
 
 ```
 packages/apps/Settings/src/com/android/settings/password/ChooseLockPattern.java
@@ -8,8 +11,9 @@ packages/apps/Settings/src/com/android/settings/password/ChooseLockPattern.java
 
 ```java
 /**
-  * Keep track internally of where the user is in choosing a pattern.
-  */
+ * Mantém o controle interno de qual estágio o usuário está
+ * durante a escolha do padrão de bloqueio.
+ */
 protected enum Stage {
 
     Introduction(
@@ -17,41 +21,65 @@ protected enum Stage {
             R.string.lockpassword_choose_your_pattern_description,
             LeftButtonMode.Gone, RightButtonMode.ContinueDisabled,
             ID_EMPTY_MESSAGE, true),
+
     HelpScreen(
             R.string.lockpattern_settings_help_how_to_record,
             R.string.lockpattern_settings_help_how_to_record,
-            LeftButtonMode.Gone, RightButtonMode.Ok, ID_EMPTY_MESSAGE, false),
+            LeftButtonMode.Gone, RightButtonMode.Ok,
+            ID_EMPTY_MESSAGE, false),
+
     ChoiceTooShort(
             R.string.lockpattern_recording_incorrect_too_short,
             R.string.lockpattern_recording_incorrect_too_short,
             LeftButtonMode.Retry, RightButtonMode.ContinueDisabled,
             ID_EMPTY_MESSAGE, true),
+
     FirstChoiceValid(
             R.string.lockpattern_pattern_entered_header,
             R.string.lockpattern_pattern_entered_header,
-            LeftButtonMode.Retry, RightButtonMode.Continue, ID_EMPTY_MESSAGE, false),
+            LeftButtonMode.Retry, RightButtonMode.Continue,
+            ID_EMPTY_MESSAGE, false),
+
     NeedToConfirm(
-            R.string.lockpattern_need_to_confirm, R.string.lockpattern_need_to_confirm,
+            R.string.lockpattern_need_to_confirm,
+            R.string.lockpattern_need_to_confirm,
             LeftButtonMode.Gone, RightButtonMode.ConfirmDisabled,
             ID_EMPTY_MESSAGE, true),
+
     ConfirmWrong(
             R.string.lockpattern_need_to_unlock_wrong,
             R.string.lockpattern_need_to_unlock_wrong,
             LeftButtonMode.Gone, RightButtonMode.ConfirmDisabled,
             ID_EMPTY_MESSAGE, true),
+
     ChoiceConfirmed(
             R.string.lockpattern_pattern_confirmed_header,
             R.string.lockpattern_pattern_confirmed_header,
-            LeftButtonMode.Gone, RightButtonMode.Confirm, ID_EMPTY_MESSAGE, false);
+            LeftButtonMode.Gone, RightButtonMode.Confirm,
+            ID_EMPTY_MESSAGE, false);
 
     ...
-
 }
 ```
 
-## Funcao que usa o enum de tipos para alterar a tela
+O enum define sete estágios principais do fluxo:
 
-Esta funcao implementa um listener que reage ao 
+1. **Introduction** – tela inicial que apresenta as instruções para criar o padrão.
+2. **HelpScreen** – mostra instruções visuais de como desenhar o padrão.
+3. **ChoiceTooShort** – informa que o padrão criado é muito curto.
+4. **FirstChoiceValid** – indica que o primeiro padrão é válido.
+5. **NeedToConfirm** – solicita que o usuário repita o padrão para confirmação.
+6. **ConfirmWrong** – exibe erro quando o padrão de confirmação não corresponde ao inicial.
+7. **ChoiceConfirmed** – indica que o padrão foi confirmado com sucesso.
+
+---
+
+## 2. Função que Utiliza o Enum para Atualizar a Tela
+
+A função `updateStage(Stage stage)` é responsável por atualizar a interface conforme o estágio atual do fluxo.
+Ela ajusta textos, cores, botões e o estado do componente de desenho do padrão (`LockPatternView`).
+
+**Caminho no código-fonte:**
 
 ```
 packages/apps/Settings/src/com/android/settings/password/ChooseLockPattern.java
@@ -59,33 +87,29 @@ packages/apps/Settings/src/com/android/settings/password/ChooseLockPattern.java
 
 ```java
 /**
-  * Updates the messages and buttons appropriate to what stage the user
-  * is at in choosing a view.  This doesn't handle clearing out the pattern;
-  * the pattern is expected to be in the right state.
-  * @param stage
-  */
+ * Atualiza as mensagens, botões e comportamento da tela
+ * de acordo com o estágio atual do processo de configuração
+ * do padrão de bloqueio.
+ *
+ * @param stage estágio atual da configuração
+ */
 protected void updateStage(Stage stage) {
     final Stage previousStage = mUiStage;
     final GlifLayout layout = getActivity().findViewById(R.id.setup_wizard_layout);
     mUiStage = stage;
 
-    // header text, footer text, visibility and
-    // enabled state all known from the stage
+    // Atualiza textos do cabeçalho e rodapé
     if (stage == Stage.ChoiceTooShort) {
-        layout.setDescriptionText(
-                getResources().getString(
-                        stage.headerMessage,
-                        LockPatternUtils.MIN_LOCK_PATTERN_SIZE));
+        layout.setDescriptionText(getResources().getString(
+                stage.headerMessage,
+                LockPatternUtils.MIN_LOCK_PATTERN_SIZE));
     } else {
         layout.setDescriptionText(stage.headerMessage);
     }
 
-    if (stage.footerMessage == ID_EMPTY_MESSAGE) {
-        mFooterText.setText("");
-    } else {
-        mFooterText.setText(stage.footerMessage);
-    }
+    mFooterText.setText(stage.footerMessage == ID_EMPTY_MESSAGE ? "" : stage.footerMessage);
 
+    // Define a cor do texto de acordo com o estado
     if (stage == Stage.ConfirmWrong || stage == Stage.ChoiceTooShort) {
         TypedValue typedValue = new TypedValue();
         Theme theme = getActivity().getTheme();
@@ -95,25 +119,23 @@ protected void updateStage(Stage stage) {
         mHeaderText.setTextColor(mDefaultHeaderColorList);
     }
 
-
+    // Atualiza o cabeçalho em estágios específicos
     if (stage == Stage.ConfirmWrong || stage == Stage.NeedToConfirm) {
         layout.setHeaderText(R.string.lockpassword_draw_your_pattern_again_header);
     }
 
     updateFooterLeftButton(stage);
-
     setRightButtonText(stage.rightMode.text);
     setRightButtonEnabled(stage.rightMode.enabled);
 
-    // same for whether the pattern is enabled
+    // Controla se o usuário pode desenhar o padrão
     if (stage.patternEnabled) {
         mLockPatternView.enableInput();
     } else {
         mLockPatternView.disableInput();
     }
 
-    // the rest of the stuff varies enough that it is easier just to handle
-    // on a case by case basis.
+    // Ajusta o estado visual do LockPatternView
     mLockPatternView.setDisplayMode(DisplayMode.Correct);
     boolean announceAlways = false;
 
@@ -139,11 +161,9 @@ protected void updateStage(Stage stage) {
             break;
     }
 
-    // If the stage changed, announce the header for accessibility. This
-    // is a no-op when accessibility is disabled.
+    // Suporte à acessibilidade
     if (previousStage != stage || announceAlways) {
         if (stage == Stage.NeedToConfirm) {
-            // If the Stage is NeedToConfirm, move the a11y focus to the header.
             mHeaderText.requestAccessibilityFocus();
         } else {
             mHeaderText.announceForAccessibility(mHeaderText.getText());
@@ -152,13 +172,20 @@ protected void updateStage(Stage stage) {
 }
 ```
 
-## Desenhe uma máquina de estados que representa as possiveis variações dessa tela de configuração.
+---
+
+## 3. Máquina de Estados – Fluxo da Tela de Padrão de Bloqueio
+
+A imagem abaixo representa a máquina de estados derivada da análise do código acima, mostrando as possíveis transições entre os estágios durante a configuração do padrão:
+
 <img width="3800" height="500" alt="state_diagram_lock_pattern" src="https://github.com/user-attachments/assets/697a14ac-1b36-4824-b7f8-00b3a18d6120" />
 
+---
 
+## 4. Equipe Responsável e Contribuições
 
-## Enumere os alunos responsáveis por essa task e as principais contribuições de cada um (contribuição pode ser codigo escrito, ideias, sugestões ou qualquer coisa que contribuiu para a realização da task)
+* **Dayvson dos Santos Silva**
 
-- Dayvson dos Santos Silva
-    - Elaborou e executou as buscas no codigo fonte usando find e grep no repositorio do AOSP
-    - Criou a maquina de estados
+  * Realizou a análise do código-fonte utilizando os comandos `find` e `grep` no repositório AOSP.
+  * Identificou e documentou o enum `Stage` e sua função associada.
+  * Criou a máquina de estados representando os fluxos de transição da tela de configuração do padrão de bloqueio.
