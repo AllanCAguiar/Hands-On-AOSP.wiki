@@ -3,3 +3,6 @@
 
 ## O que o quality representa no enum
 O quality representa o nível de seguranca do tipo de desbloqueio
+
+## Responsáveis
+Allan Carvalho de Aguiar - Fez a task inteira
