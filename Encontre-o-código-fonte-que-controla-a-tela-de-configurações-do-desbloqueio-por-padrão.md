@@ -13,3 +13,6 @@ A `updateUnlockMethodAndFinish` é responsável por fazer de activities
 
 caminho classe: `packages/apps/Settings/src/com/android/settings/password/ChooseLockPattern.java`
 Basicamente, essa classe é responsável por verificar se usuário já possui um padrão, pede confirmação caso sim e então pede um novo padrão, a confirmação do novo padrão e por fim, salva.
+
+
+Realizada por: Rebeca Xavier
