@@ -5,4 +5,4 @@
 O quality representa o nível de seguranca do tipo de desbloqueio
 
 ## Responsáveis
-Allan Carvalho de Aguiar - Fez a task inteira
+Allan Carvalho de Aguiar - Fez a atividade inteira
