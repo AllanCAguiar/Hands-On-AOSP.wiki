@@ -51,7 +51,7 @@ frameworks/base/core/java/com/android/internal/widget/LockPatternUtils.java
 
 <img width="464" height="181" alt="image" src="https://github.com/user-attachments/assets/357aa0af-888e-4835-8b16-29381a9d4011" />
 
-O checkCredential chama um serviço chamado "lock_settings" usando o ServiceManager e procuro por esse serviço por "LockSettingService"
+O checkCredential usa um serviço chamado "lock_settings" usando o ServiceManager e procuro por esse serviço por "LockSettingService"
 
 Caminho do Service: 
 ```
@@ -60,7 +60,13 @@ frameworks/base/services/core/java/com/android/server/locksettings/LockSettingsS
 
 <img width="675" height="217" alt="image" src="https://github.com/user-attachments/assets/51e07b20-5f83-42d5-a25c-1a42c63b7dc1" />
 
+O checkCredential do LockSettingsService chama um método chamado doVerifyCredential
+
 <img width="674" height="781" alt="image" src="https://github.com/user-attachments/assets/05f03a87-9faa-4489-93a7-6d38a5594fc2" />
+
+O doVerifyCredential chama um método do mSpManager chamado unlockLskfBasedProtector
+
+A partir desse método o código fica bem díficil de rastrear e decidi só fazer até aqui
 
 ## Responsáveis
 
