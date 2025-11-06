@@ -4,7 +4,7 @@
 
 ### Descreva qual é a função que faz a troca de activities
 
-A `updateUnlockMethodAndFinish` é responsável por fazer de actvities
+A `updateUnlockMethodAndFinish` é responsável por fazer de activities
 
 ### Mostre um print e uma breve descrição da classe que controla a tela de configurações do método de desbloqueio padrão
 
