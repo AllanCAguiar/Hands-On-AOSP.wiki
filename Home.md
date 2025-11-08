@@ -11,6 +11,11 @@ Welcome to the Hands-On-AOSP wiki!
 * [[1.1- Encontrar o código fonte da tela de desbloqueio|Encontrar o código fonte da tela de desbloqueio]]
 * [[1.2- Encontre o codigo fonte da tela de configurações de desbloqueio|Encontre o codigo fonte da tela de configurações de desbloqueio]]
 * [[2- Encontre o código fonte que controla a tela de configurações do desbloqueio por padrão|Encontre o código fonte que controla a tela de configurações do desbloqueio por padrão]]
-* [[2.1 Encontre a estrutura que guarda as opções de desbloqueio disponíveis|Encontre a estrutura que guarda as opções de desbloqueio disponíveis]]
+* [[2.1- Encontre a estrutura que guarda as opções de desbloqueio disponíveis|Encontre a estrutura que guarda as opções de desbloqueio disponíveis]]
 * [[3- Multiplas telas de configuração|Multiplas telas de configuração]]
 * [[4- Desafio- Encontre os elementos principais de desbloqueio|Encontre os elementos principais de desbloqueio]]
+* [[5.1- Criar script bash de automação das configurações de ambiente AOSP| Criar script bash de automação das configurações de ambiente AOSP]]
+* [[5.2- Configurar o repositório git | Configurar o repositório git]]
+* [[]]
+* [[]]
+
