@@ -16,6 +16,9 @@ Welcome to the Hands-On-AOSP wiki!
 * [[4- Desafio- Encontre os elementos principais de desbloqueio|Encontre os elementos principais de desbloqueio]]
 * [[5.1- Criar script bash de automação das configurações de ambiente AOSP| Criar script bash de automação das configurações de ambiente AOSP]]
 * [[5.2- Configurar o repositório git | Configurar o repositório git]]
-* [[]]
-* [[]]
+* [[5.3- Diagrama de sequência representando a conexão entre o ScreenLockType, ChooseLockGeneric e ChooseLockPattern | Diagrama de sequência representando a conexão entre o ScreenLockType, ChooseLockGeneric e ChooseLockPattern]]
+* [[6.1- Alterar o ScreenLockType | Alterar o ScreenLockType]]
+* [[6.2- Criar o ChooseLockDevtitans | Criar o ChooseLockDevtitans]]
+* [[6.3- Alterar ChooseLockGeneric |Alterar ChooseLockGeneric]]
+* [[7- Integrar as alterações do clone do desbloqueio por padrão | Integrar as alterações do clone do desbloqueio por padrão]]
 
