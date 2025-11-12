@@ -3,9 +3,7 @@ Welcome to the Hands-On-AOSP wiki!
 ## Equipe
 * Allan Carvalho de Aguiar - AllanCAguiar
 * Dayvson dos Santos Silva - userddssilva
-* Lucas Viana Torres - O-orion
 * Rebeca Gabrielle Xavier Martins de Mello - rebecagxavier
-* William dos Santos Gomes - WillGomes123
 
 ## Páginas
 * [[1.1- Encontrar o código fonte da tela de desbloqueio|Encontrar o código fonte da tela de desbloqueio]]
@@ -21,4 +19,10 @@ Welcome to the Hands-On-AOSP wiki!
 * [[6.2- Criar o ChooseLockDevtitans | Criar o ChooseLockDevtitans]]
 * [[6.3- Alterar ChooseLockGeneric |Alterar ChooseLockGeneric]]
 * [[7- Integrar as alterações do clone do desbloqueio por padrão | Integrar as alterações do clone do desbloqueio por padrão]]
-
+* [[8.1.1 Encontre o arquivo xml responsável pelo layout da tela de desbloqueio Pattern | Encontre o arquivo xml responsável pelo layout da tela de desbloqueio Pattern]]
+* [[8.1.2 Crie e adicione um icone para o desbloqueio Devtitans | Crie e adicione um icone para o desbloqueio Devtitans]]
+* [[8.2 Criar os patch files | Criar os patch files]]
+* [[8.3 README | README]]
+* [[9 Git Patch Final | Git Patch Final]]
+* [[10 Portar as alterações da tela de desbloqueio usando patch | Portar as alterações da tela de desbloqueio usando patch]]
+* [[11 README Final | README Final]]
