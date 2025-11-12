@@ -20,6 +20,8 @@ Welcome to the Hands-On-AOSP wiki!
 * [[6.3- Alterar ChooseLockGeneric |Alterar ChooseLockGeneric]]
 * [[7- Integrar as alterações do clone do desbloqueio por padrão | Integrar as alterações do clone do desbloqueio por padrão]]
 * [[8.1.1 Encontre o arquivo xml responsável pelo layout da tela de desbloqueio Pattern | Encontre o arquivo xml responsável pelo layout da tela de desbloqueio Pattern]]
+* [[8.1.1.2 Adicione um contador de tentativas erradas na tela de desbloqueio | Adicione um contador de tentativas erradas na tela de desbloqueio]]
+
 * [[8.1.2 Crie e adicione um icone para o desbloqueio Devtitans | Crie e adicione um icone para o desbloqueio Devtitans]]
 * [[8.2 Criar os patch files | Criar os patch files]]
 * [[8.3 README | README]]
